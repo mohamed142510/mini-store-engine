@@ -57,3 +57,25 @@ body {
   top: 0;
   z-index: 999;
 }
+
+.cart {
+
+  position: relative;
+}
+
+.fa-cart-shopping {
+  font-size: 24px;
+}
+
+#cartBadge {
+  position: absolute;
+  right: -10%;
+  top: -30%;
+  text-align: center;
+  font-size: 12px;
+  color: #f0f0f0;
+  background-color: #f52a2a;
+  border-radius: 10px;
+  width: 15px;
+  height: 15px;
+}

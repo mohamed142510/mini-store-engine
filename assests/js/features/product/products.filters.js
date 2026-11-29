@@ -27,9 +27,9 @@ const defindeCategorys = function (products) {
 const saerchSet = function (products, searchText) {
   let filteredProducts = [];
   for (const product of products) {
-    let index = products.name.toLowerCase().indexOf(searchText.toLowerCase());
+    let index = product.name.toLowerCase().indexOf(searchText.toLowerCase());
     if (index !== -1) {
-      filteredProducts.push(products);
+      filteredProducts.push(product);
     }
   }
   return filteredProducts;
@@ -62,11 +62,11 @@ const stockSet = function (products) {
 const priceSet = function (products, min, max) {
   let filteredProducts = [];
 
-  if (max === "") {
+  if (max === 0) {
     for (const product of products)
       if (min <= product.price) filteredProducts.push(product);
     return filteredProducts;
-  } else if (min === "") {
+  } else if (min === 0) {
     for (const product of products)
       if (max >= product.price) filteredProducts.push(product);
     return filteredProducts;
@@ -79,13 +79,32 @@ const priceSet = function (products, min, max) {
 };
 
 const resetFilters = function (filterState) {
-  filterState = {
-    search: "",
-    category: "all",
-    onlyInStock: false,
-    minPrice: 0,
-    maxPrice: Infinity,
-  };
-
-  return filterState;
+  filterState.search = "";
+  filterState.category = "all";
+  filterState.onlyInStock = false;
+  filterState.minPrice = 0;
+  filterState.maxPrice = Infinity;
 };
+
+let numOfProduct = 0;
+
+const numOfRendredProduct = function (filterdProduct, products) {
+  if (!filterdProduct || !products) return;
+  if (products !== numOfProduct) {
+    numOfProduct = 0;
+    products.forEach(() => numOfProduct++);
+  }
+
+  let renderedProduct = 0;
+  filterdProduct.forEach(() => renderedProduct++);
+
+  if (renderedProduct > numOfProduct) {
+    numOfProduct = 0;
+    renderedProduct = 0;
+    return { numOfProduct, renderedProduct };
+  }
+
+  return { numOfProduct, renderedProduct };
+};
+
+export { filter, defindeCategorys, resetFilters, numOfRendredProduct };

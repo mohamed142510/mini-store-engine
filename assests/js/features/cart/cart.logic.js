@@ -5,7 +5,7 @@ const addToCart = function (id, prodcuts, cart) {
   if (!prodcut || prodcut.stock === 0) return cart;
 
   const exsting = cart.find((item) => item.id === id);
-  if (exsting && prodcut.stock >= exsting.qty) return cart;
+  if (exsting && prodcut.stock <= exsting.qty) return cart;
 
   if (exsting) {
     return cart.map((item) =>

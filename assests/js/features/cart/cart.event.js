@@ -46,8 +46,8 @@ const initCartEvents = function (products) {
     const id = Number(btn.closest("[data-id]").dataset.id);
 
     if (btn.dataset.action === "increment") handleAdd(id, products);
-    if (btn.dataset.action === "decrement") handleDecrement(id);
-    if (btn.dataset.action === "remove") handleRemove(id);
+    if (btn.dataset.action === "decrement") handleDecrement(id, products);
+    if (btn.dataset.action === "remove") handleRemove(id, products);
   });
 
   cartEls.clearBtnEl.addEventListener("click", handleClear);

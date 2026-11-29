@@ -30,32 +30,36 @@ const buildCartItem = function (item, product) {
   div.className = "d-flex align-items-center gap-1";
   divCartActions.appendChild(div);
 
-  const btnIncremet = document.createElement("button");
-  btnIncremet.className = "btn";
-  btnIncremet.dataset.id = item.id;
-  btnIncremet.disabled = item.qty >= product.stock ? true : false;
-  btnIncremet.dataset.action = "incremet";
-  btnIncremet.textContent = "+";
-  div.appendChild(btnIncremet);
+  const btnIncrement = document.createElement("button");
+  btnIncrement.className = "btn";
+  btnIncrement.dataset.id = item.id;
+  btnIncrement.disabled = item.qty >= product.stock ? true : false;
+  btnIncrement.dataset.action = "increment";
+  btnIncrement.textContent = "+";
+  div.appendChild(btnIncrement);
 
   const itemQty = document.createElement("p");
   itemQty.className = "cart-item-qty m-0";
   itemQty.textContent = `x${item.qty}`;
   div.appendChild(itemQty);
 
-  const btnDecremet = document.createElement("button");
-  btnDecremet.className = "btn";
-  btnDecremet.dataset.id = item.id;
-  btnDecremet.disabled = item.qty === 1 ? true : false;
-  btnDecremet.dataset.action = "decremet";
-  btnDecremet.textContent = "-";
-  div.appendChild(btnDecremet);
+  const btnDecrement = document.createElement("button");
+  btnDecrement.className = "btn";
+  btnDecrement.dataset.id = item.id;
+  btnDecrement.disabled = item.qty === 1 ? true : false;
+  btnDecrement.dataset.action = "decrement";
+  btnDecrement.textContent = "-";
+  div.appendChild(btnDecrement);
 
   const btnRemove = document.createElement("button");
   btnRemove.className = "btn";
   btnRemove.dataset.id = item.id;
   btnRemove.dataset.action = "remove";
-  btnRemove.textContent = "remove";
+
+  const icon = document.createElement("i");
+  icon.className = "fa-solid fa-trash-can";
+  btnRemove.appendChild(icon);
+
   div.appendChild(btnRemove);
 
   const itemTotalPrice = document.createElement("p");
